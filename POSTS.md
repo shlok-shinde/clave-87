@@ -27,7 +27,7 @@ web design, landing page, product page, mechanical keyboard, hardware, industria
 
 ## Dribbble service (fill in what's blank)
 Title: Product landing page design + build
-Price: ____ (starting at)
-Delivery: ____ days
+Price: from $500
+Delivery: 7 days
 Includes: art direction, copy structure, responsive design, scroll animation (GSAP), static build deployed to GitHub Pages / Netlify, 2 revision rounds
 Cover: shots/01-hero.png
