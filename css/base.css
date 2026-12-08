@@ -1,0 +1,274 @@
+/* immersive-landing starter — base.css
+   Progressive enhancement contract:
+   - Without .is-motion (no JS, reduced motion, script failure) every section is a finished, static,
+     readable layout. Beats stack vertically, tour screens sit beside their copy, nothing is hidden.
+   - html.is-motion (set in <head> before first paint, removed by a failsafe if boot never runs) turns
+     on tall scenes, sticky stages, stacked beats and hidden-until-revealed states.
+   Edit the tokens; keep the contract. */
+
+/* ---------- 1. Tokens (replace per project; these are placeholders, not a look) ---------- */
+:root {
+  --bg: #0f0e0d;
+  --ink: #f3efe8;
+  --accent: #d7ff3f;
+  --accent-ink: #0f0e0d;
+
+  --font-display: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  --display-stretch: 125%;          /* width axis for variable fonts that have one */
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);      /* ≈ expo.out: reveals, arrivals */
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);  /* wipes, travel */
+  --ease-in: cubic-bezier(.7, 0, .84, 0);       /* exits for good */
+
+  --radius-s: .75rem;
+  --radius-m: 1.25rem;
+  --radius-l: 2rem;
+  --radius-pill: 999px;
+
+  --gutter: clamp(16px, 2.5vw, 2.5rem);
+  --header-h: 4.5rem;
+  --max: 90rem;
+}
+
+/* Tokens mixed from --bg and --ink are declared again on every themed section: a custom property
+   is computed where it is declared, so on :root alone a light section would inherit the dark root's
+   mix (grey text at 3:1). Declared here they follow the section, and its seam blend too. */
+:root, [data-theme] {
+  --muted: color-mix(in oklab, var(--ink) 58%, var(--bg));
+  --line: color-mix(in oklab, var(--ink) 14%, var(--bg));
+  --surface: color-mix(in oklab, var(--ink) 6%, var(--bg));
+}
+
+/* ---------- 2. Fluid scale: design at 1440 wide, everything in rem scales with the viewport ----------
+   1rem = 16px at 1440px, clamped so it never gets tiny or huge. On phones 1rem = 16px at 390px.
+   This is how most award sites keep a composition intact across widths: lay out in rem, not px. */
+html { font-size: clamp(13px, calc(100vw / 90), 20px); }
+@media (max-width: 767.98px) { html { font-size: clamp(14px, calc(100vw / 24.375), 18px); } }
+
+/* ---------- 3. Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;                 /* clip, not hidden: hidden breaks position: sticky */
+}
+img, video, canvas, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+h1, h2, h3, h4, p, figure, blockquote, ol, ul { margin: 0; }
+ol[role="list"], ul[role="list"] { list-style: none; padding: 0; }
+a { color: inherit; text-decoration-thickness: .06em; text-underline-offset: .18em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; left: 1rem; top: 1rem; z-index: 1000; padding: .75rem 1.25rem; border-radius: var(--radius-pill); background: var(--ink); color: var(--bg); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+
+/* ---------- 4. Type ---------- */
+.display {
+  font-family: var(--font-display); font-weight: 700; font-stretch: var(--display-stretch);
+  font-size: clamp(3.25rem, 9.5vw, 13rem); line-height: .86; letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.h1 { font-family: var(--font-display); font-weight: 650; font-stretch: var(--display-stretch); font-size: clamp(2.75rem, 6.2vw, 7.5rem); line-height: .9; letter-spacing: -.045em; text-wrap: balance; }
+.h2 { font-family: var(--font-display); font-weight: 600; font-stretch: var(--display-stretch); font-size: clamp(2rem, 3.9vw, 4.5rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
+.h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 1.7vw, 2rem); line-height: 1.1; letter-spacing: -.02em; }
+.statement { font-size: clamp(1.6rem, 2.6vw, 3rem); line-height: 1.12; letter-spacing: -.025em; font-weight: 500; text-wrap: pretty; max-width: 26ch; }
+.lede { font-size: clamp(1.1rem, 1.3vw, 1.4rem); line-height: 1.4; max-width: 38ch; color: var(--muted); text-wrap: pretty; }
+.small { font-size: .875rem; line-height: 1.4; }
+.muted { color: var(--muted); }
+.line { display: block; }           /* SplitText line wrapper */
+.line-mask { overflow: clip; display: block; padding-bottom: .06em; margin-bottom: -.06em; }
+
+/* ---------- 5. Layout ---------- */
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.section { position: relative; padding-block: clamp(5rem, 12vw, 11rem); }
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.stack { display: grid; gap: var(--stack, 1.5rem); align-content: start; }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-theme="light"] { --bg: #f4f0e8; --ink: #141210; background: var(--bg); color: var(--ink); }
+[data-theme="dark"] { --bg: #0f0e0d; --ink: #f3efe8; background: var(--bg); color: var(--ink); }
+[data-theme="accent"] { --bg: var(--accent); --ink: var(--accent-ink); background: var(--bg); color: var(--ink); }
+
+/* ---------- 6. Components ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .6em; padding: 1em 1.6em; border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; line-height: 1;
+  transition: transform .35s var(--ease-out), background-color .2s;
+}
+.btn:active { transform: scale(.97); }
+.btn--accent { background: var(--accent); color: var(--accent-ink); }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn__icon { display: grid; place-items: center; width: 1.9em; height: 1.9em; margin: -.5em -1em -.5em 0; border-radius: 50%; background: var(--bg); color: var(--ink); }
+
+/* Text roll on hover (links, buttons): markup <a data-roll>Label</a>; roll.js duplicates the label. */
+[data-roll] [data-roll-wrap] { display: inline-grid; overflow: clip; vertical-align: top; }
+[data-roll] [data-roll-wrap] > span { grid-area: 1 / 1; transition: transform .5s var(--ease-out); }
+[data-roll] [data-roll-wrap] > span + span { transform: translateY(105%); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-roll]:hover [data-roll-wrap] > span:first-child { transform: translateY(-105%); }
+  [data-roll]:hover [data-roll-wrap] > span + span { transform: none; }
+}
+
+/* Device and app-window frames for showing a real product UI. Rounded on purpose. */
+.window { border-radius: var(--radius-l); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 40px 120px -40px rgb(0 0 0 / .55); overflow: clip; }
+.window__bar { display: flex; gap: .45rem; align-items: center; padding: .9rem 1.1rem; border-bottom: 1px solid var(--line); }
+.window__bar i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--line); }
+.phone { aspect-ratio: 9 / 19.5; width: min(22rem, 70vw); border-radius: 3rem; padding: .6rem; background: #0b0b0b; box-shadow: 0 0 0 1px #2a2a2a, 0 50px 120px -40px rgb(0 0 0 / .6); }
+.phone__screen { position: relative; height: 100%; border-radius: 2.45rem; overflow: clip; background: var(--surface); }
+
+/* Header: theme follows the section underneath (header.js), hides on scroll down. */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h); display: flex; align-items: center; justify-content: space-between; padding-inline: var(--gutter); color: var(--header-ink, var(--ink)); transition: color .3s, transform .5s var(--ease-out); }
+.site-header.is-hidden:not(:focus-within) { transform: translateY(-110%); }
+.site-header :where(nav) { display: flex; gap: 1.75rem; }
+.site-header :where(nav) a { text-decoration: none; }
+/* Phones: the nav would push the action off screen. Hide it (or give phones a menu button). */
+@media (max-width: 767.98px) { .site-header :where(nav) { display: none; } }
+.btn { white-space: nowrap; }
+
+/* Marquee */
+.marquee { overflow: clip; white-space: nowrap; }
+.marquee__track { display: inline-flex; gap: 0; will-change: transform; }
+.marquee__item { flex: none; padding-inline: .3em; }
+
+/* Media frames: images sit oversized inside a clipped frame so parallax never shows an edge. */
+.frame { position: relative; overflow: clip; border-radius: var(--radius-l); }
+.frame > img, .frame > video { width: 100%; height: 100%; object-fit: cover; }
+.is-motion .frame[data-parallax] > img, .is-motion .frame[data-parallax] > video { height: 116%; margin-top: -8%; }
+
+/* ---------- 7. Scenes: tall section + sticky stage + scrubbed timeline ----------
+   <section class="scene" data-scene="name" style="--length: 3"> <div class="scene__stage">…</div> </section>
+   --length is the scroll runway in screens. One screen ≈ one beat; keep 2–5. */
+.scene { position: relative; }
+.scene__stage { position: relative; min-height: 100svh; }
+.is-motion .scene { height: calc(var(--length, 3) * 100lvh); }
+.is-motion .scene__stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: clip; }
+
+/* Beats: copy that replaces copy inside one stage. Static: a readable vertical list.
+   Motion: all beats share one grid cell and the scene timeline swaps them. */
+.beats { display: grid; gap: 3rem; }
+.is-motion .beats { gap: 0; grid-template-areas: "beat"; }
+.is-motion .beats > * { grid-area: beat; }
+.is-motion .beats > :not(:first-child) { visibility: hidden; }
+
+/* Beat counter, so a held stage says where you are and how much is left. */
+.beat-count { font-variant-numeric: tabular-nums; }
+html:not(.is-motion) .beat-count { display: none; }
+
+/* ---------- 8. Product tour: sticky frame + scrolling steps ----------
+   Static (no JS, reduced motion, phones): each step shows its own screen inline.
+   Desktop motion: tour.js moves the screens into the sticky frame and swaps them per step. */
+.tour { position: relative; }
+.tour__frame { display: none; }
+.tour__step { display: grid; gap: 1.5rem; padding-block: 3rem; }
+.is-motion .tour.is-live { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: calc(var(--gutter) * 2); }
+.is-motion .tour.is-live .tour__frame { display: block; position: sticky; top: calc(50svh - var(--frame-h, 34rem) / 2); height: var(--frame-h, 34rem); grid-column: 2; grid-row: 1; }
+.is-motion .tour.is-live .tour__steps { grid-column: 1; grid-row: 1; }
+.is-motion .tour.is-live .tour__step { min-height: 90svh; align-content: center; opacity: .4; transition: opacity .5s var(--ease-out); }
+.is-motion .tour.is-live .tour__step.is-active { opacity: 1; }
+.is-motion .tour.is-live .tour__step .tour__shot { display: none; }
+.tour__frame .tour__shot { position: absolute; inset: 0; }
+.tour__frame .window { height: 100%; display: flex; flex-direction: column; }
+.tour__screen { position: relative; flex: 1; }
+
+/* ---------- 8b. Carried product (actor.js) ----------
+   Slots are empty boxes with the product's aspect ratio. Static: the product sits in slot one and
+   other slots collapse. Motion (desktop): slots keep their size so the layout leaves room for it. */
+.actor-slot { aspect-ratio: var(--actor-ratio, 4 / 3); width: 100%; }
+html:not(.is-motion) .actor-slot:not(:has(*)) { display: none; }
+@media (max-width: 767.98px) { .actor-slot:not(:has(*)) { display: none; } }
+[data-actor-screens] { position: relative; overflow: clip; }
+/* Static pages and phones show each chapter's own .actor-shot inline in its slot: style
+   `.actor-slot > .actor-shot` in page.css as a finished picture of the product (frame, radius, shadow). */
+
+/* ---------- 8c. Canvas media over a poster image (sequence.js, gl-model.js) ---------- */
+.sequence, .gl { position: relative; overflow: clip; }
+.sequence > canvas, .gl > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gl > canvas { opacity: 0; transition: opacity .8s var(--ease-out); }
+.gl > canvas.is-ready { opacity: 1; }
+html:not(.is-motion) .sequence > canvas { display: none; }
+
+/* Horizontal track: a native swipe row when static, or on phones with data-horizontal-mobile="native" */
+[data-track] { display: flex; width: max-content; }
+/* a max-content track would widen a grid stage's auto column, and every sibling (the heading) with it */
+[data-scene-horizontal] > .scene__stage { grid-template-columns: minmax(0, 1fr); }
+html:not(.is-motion) [data-track], .is-native-row [data-track] { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+html:not(.is-motion) [data-track] > *, .is-native-row [data-track] > * { scroll-snap-align: start; flex: none; }
+.is-native-row { height: auto !important; }
+.is-native-row .scene__stage { position: relative !important; height: auto !important; }
+
+/* ---------- 9. Reveal states (only under motion, so content is never lost) ---------- */
+/* SplitText measures lines itself: balance/pretty wrapping fights it, so split targets wrap plainly. */
+.is-motion :is([data-reveal="lines"], [data-reveal="words"], [data-reveal="chars"], [data-ink]) { text-wrap: wrap; }
+.is-motion [data-reveal] { visibility: hidden; }  /* reveal.js shows each one as it builds its tween */
+
+/* Sound toggle (sound.js): shows the state it is in; style it per page, keep it visible and labelled. */
+.sound-toggle [data-on], .is-sound .sound-toggle [data-off] { display: none; }
+.is-sound .sound-toggle [data-on] { display: inline; }
+.sound-toggle { display: inline-flex; align-items: center; gap: .5em; }
+.site-header .sound-toggle { color: inherit; box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 40%, transparent); }   /* follows the header's ink over every section */
+input[type="range"] { accent-color: var(--accent); width: 100%; }
+.sound-toggle::before { content: ""; width: .9em; height: .7em; flex: none; background:
+  linear-gradient(currentColor 0 0) 0 100% / 2px 40% no-repeat, linear-gradient(currentColor 0 0) 50% 100% / 2px 100% no-repeat,
+  linear-gradient(currentColor 0 0) 100% 100% / 2px 60% no-repeat; opacity: .5; }
+.is-sound .sound-toggle::before { opacity: 1; animation: eq .9s steps(3) infinite alternate; }
+@keyframes eq { to { background-size: 2px 90%, 2px 35%, 2px 100%; } }
+@media (prefers-reduced-motion: reduce) { .is-sound .sound-toggle::before { animation: none; } }
+
+/* Cursor (small.js cursor): the default label pill; an authored cursor styles [data-cursor-el] itself. */
+.cursor-tag { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; padding: .7em 1.1em; border-radius: 999px;
+  background: var(--ink); color: var(--bg); font-size: .875rem; font-weight: 600; white-space: nowrap; }
+[data-cursor-el], [data-cursor-dot] { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; visibility: hidden; }
+.has-cursor :is([data-cursor-el], [data-cursor-dot]), .cursor-tag[data-cursor-el] { visibility: visible; }
+:is([data-cursor-el], [data-cursor-dot]):is(.is-away, .is-native) { opacity: 0 !important; }
+.cursor-hotspot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: currentColor; color: var(--ink); mix-blend-mode: difference; }
+/* One visible cursor: ours, or the system's over fields and embeds. !important beats any page rule
+   that sets cursor: pointer on a button. */
+.cursor-replace, .cursor-replace * { cursor: none !important; }
+.cursor-replace :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, select, [contenteditable], iframe, [data-native-cursor], [data-native-cursor] *) { cursor: auto !important; }
+.cursor-replace :is(p, li, blockquote, h1, h2, h3)::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* Scroll as material (small.js scrollFx). Capped so it reads as weight, never as wobble. */
+.is-motion [data-scroll-fx="skew"] { transform: skewY(calc(var(--scroll-v, 0) * 3deg)); }
+.is-motion [data-scroll-fx="stretch"] { scale: 1 calc(1 + var(--scroll-speed, 0) * .08); transform-origin: 50% calc(50% - var(--scroll-dir, 1) * 50%); }
+.is-motion [data-scroll-fx="lean"] { rotate: calc(var(--scroll-v, 0) * 2deg); }
+.is-motion [data-scroll-fx="drift"] { translate: 0 calc(var(--scroll-v, 0) * -2.5rem); }
+.is-motion [data-scroll-fx="blur"] { filter: blur(calc(var(--scroll-speed, 0) * 3px)); }
+
+/* Playable product (playable.js): the ghost hand that demonstrates once, then hands over. */
+.ghost-hand { position: absolute; left: 0; top: 0; z-index: 20; width: 2.4rem; height: 2.4rem; margin: -1.2rem 0 0 -1.2rem;
+  border-radius: 50%; background: color-mix(in oklab, var(--ink) 18%, transparent); box-shadow: 0 0 0 2px var(--ink);
+  pointer-events: none; opacity: 0; visibility: hidden; }
+[data-playable] :is(button, [role="button"], input, select) { touch-action: manipulation; }
+[data-playable] :is(button, [role="button"]) { min-height: 44px; }
+
+/* data-scene-mobile="off": on phones the scene is a plain section (the static layout), no runway,
+   no sticky stage, beats stacked. Scope page CSS that hides scene parts for motion as
+   .is-motion .scene:not(.is-scene-off) … so it lets go too. */
+.is-motion .scene.is-scene-off { height: auto; }
+.is-motion .scene.is-scene-off .scene__stage { position: relative; height: auto; min-height: 0; overflow: visible; }
+.is-motion .scene.is-scene-off .beats { gap: 3rem; grid-template-areas: none; }
+.is-motion .scene.is-scene-off .beats > * { grid-area: auto; visibility: visible; }
+
+/* A cut's flash frame or dip (scene builders: cut(out, in, t, { flash })) */
+.scene__flash { position: absolute; inset: 0; z-index: 5; background: var(--flash, #fff); opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* ---------- 10. Intro overlay (optional; head script adds .has-intro once per session) ---------- */
+.intro { display: none; }
+.has-intro .intro { display: grid; position: fixed; inset: 0; z-index: 200; place-items: center; background: var(--bg); color: var(--ink); }
+
+/* ---------- 11. Page-to-page: native cross-document view transitions ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 360ms var(--ease-in) both vt-out; }
+::view-transition-new(root) { animation: 640ms var(--ease-out) both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-2rem); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(3rem); } }
+
+/* ---------- 12. Reduced motion: the finished page, minus travel ---------- */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
