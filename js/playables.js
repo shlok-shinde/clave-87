@@ -29,7 +29,6 @@ export const playables = {
       'foam-on': () => ({ foam: true }), 'foam-off': () => ({ foam: false }),
     },
     say: (s, v, fmt) => `${v.word}: ${fmt('pitch', v.pitch)}, ${fmt('decay', v.decay)} decay, ${fmt('level', v.level)}.`,
-    demo: [['action', 'plate-alu'], ['action', 'plate-pc']],
   }),
 };
 

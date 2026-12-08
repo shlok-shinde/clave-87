@@ -18,6 +18,7 @@
       setTimeout(function () { if (!w.__motionBooted) h.classList.remove('is-motion', 'has-intro'); }, 4000);
     })(document, window);
   </script>
+  <script>document.documentElement.classList.add('m-enter')</script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,17 +44,16 @@
       <span class="tb-cell tb-sheet">Sheet <b data-sheet>01</b>/11</span>
       <span class="tb-cell tb-travel" aria-hidden="true"><span class="tb-lbl">Travel</span><b data-travel>0.00</b> mm <span class="tb-rule"></span></span>
       <nav class="tb-cell tb-nav" aria-label="Main"><a href="#keystroke">Keystroke</a><a href="#lab">Sound lab</a><a href="drawings/">Drawings</a></nav>
-      <button class="btn btn--ghost sound-toggle" data-sound-toggle aria-pressed="false"><span data-off>Sound off</span><span data-on>Sound on</span></button>
+      <button class="btn btn--ghost sound-toggle" data-sound-toggle aria-pressed="false" aria-label="Sound"><span data-off>Sound off</span><span data-on>Sound on</span></button>
       <a class="btn btn--accent" href="order/" data-sfx="tap">Reserve</a>
     </div>
   </header>
 
   <main id="main" data-seams="blend">
     <!-- 1 · Arrival, 0.0 mm -->
-    <section class="hero" data-theme="yellow" data-sheet-no="01" data-cursor="FIG. 0">
+    <section class="hero" data-enter data-theme="yellow" data-sheet-no="01" data-cursor="FIG. 0">
       <div class="wrap hero__in">
         <h1 class="hero__h1"><span class="display hero__word" data-reveal="chars" data-reveal-on="load">Clave 87</span><span class="hero__sub" data-reveal="lines" data-reveal-on="load" data-reveal-delay="0.2">A tenkeyless mechanical keyboard, tuned for how it sounds.</span></h1>
-        <p class="hero__stamp">Sheet 01 · Rev C<br>Travel 0.0 mm · at rest</p>
         <img class="hero__board" src="assets/img/board-cut-1800.webp" srcset="assets/img/board-cut-900.webp 900w, assets/img/board-cut-1800.webp 1510w" sizes="(max-width: 767px) 120vw, 60vw" width="1510" height="1058" alt="The Clave 87, a black tenkeyless keyboard, seen from above at an angle" fetchpriority="high" data-source="stand-in" data-subject="product, whole">
         <div class="hero__foot">
           <ul class="facts" role="list" data-reveal="rise" data-reveal-children data-reveal-on="load" data-reveal-delay="0.5"><li>87 keys, winkeyless</li><li>Gasket mount</li><li>1.92 kg</li><li>38 dB at 30 cm</li></ul>
@@ -67,11 +67,10 @@
       <div class="wrap grid-12 abstract__grid">
         <div class="abstract__text">
           <p class="label">01 — Abstract</p>
-          <h2 class="statement" data-reveal="lines">Most keyboards are drawn to be looked at. <em>We started this one with a microphone.</em></h2>
+          <h2 class="h2 abstract__h">Most keyboards are drawn to be looked at. <em>We started this one with a microphone.</em></h2>
           <p class="lede">Every part of the Clave 87 was picked by ear: the plate that rings lowest, the foam that kills the ping, the brass that keeps it still. Two years, nine layers, one sound. A deep, round knock, like the wooden clave it is named after.</p>
         </div>
-        <figure class="frame abstract__a" data-reveal="clip" data-cursor="FIG. 1a"><img src="assets/img/legends-esc-1200.webp" srcset="assets/img/legends-esc-640.webp 640w, assets/img/legends-esc-1200.webp 1200w" sizes="(max-width: 767px) 100vw, 40vw" width="1200" height="750" alt="Close view of the Esc and number row keys, white legends on black caps" loading="lazy" data-source="stand-in" data-subject="keycaps"></figure>
-        <figure class="frame abstract__b" data-reveal="clip" data-cursor="FIG. 1b"><img src="assets/img/corner-low-1200.webp" srcset="assets/img/corner-low-640.webp 640w, assets/img/corner-low-1200.webp 1200w" sizes="(max-width: 767px) 100vw, 50vw" width="1200" height="750" alt="Low view along the keyboard's front edge, showing the stepped keycap rows" loading="lazy" data-source="stand-in" data-subject="profile"></figure>
+        <figure class="frame abstract__a" data-cursor="FIG. 1a"><img src="assets/img/legends-esc-1200.webp" srcset="assets/img/legends-esc-1200.webp 1200w, assets/img/legends-esc-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 60vw" width="1200" height="750" alt="Close view of the Esc and number row keys, white legends on black caps" loading="lazy" data-source="stand-in" data-subject="keycaps"></figure>
       </div>
     </section>
 
@@ -80,17 +79,17 @@
       <div class="scene__stage">
         <div class="ks__copy">
           <p class="label ks-head">02 — One keystroke · 46 ms</p>
-          <h2 class="h2 ks-head">Four millimetres, slowed down.</h2>
+          <h2 class="h2 ks-head">A Clave 87 keystroke, slowed down.</h2>
           <div class="readouts ks-head" aria-hidden="true">
             <div class="readout"><span>Travel</span><b><i data-read="mm">0.00</i></b></div>
             <div class="readout"><span>Force gF</span><b><i data-read="gf">30</i></b></div>
             <div class="readout"><span>Time ms</span><b><i data-read="ms">00.0</i></b></div>
           </div>
           <ol class="beats" role="list">
-            <li><h3>0.0 mm · At rest</h3><p>30 grams of spring hold the key up. A finger lands; nothing has been sent yet.</p></li>
-            <li><h3>2.0 mm · Actuation, 8 ms</h3><p>At 45 gF the leaf closes and the letter is sent. Halfway down, and the computer already knows.</p></li>
-            <li><h3>4.0 mm · Bottom out, 18 ms</h3><p>The stem meets the housing. The plate gives 0.3 mm on its gaskets, the brass holds still, and the case answers with one low knock.</p></li>
-            <li><h3>Return · 46 ms</h3><p>The spring brings it home in 28 ms with no rattle on the way up. Ready for the next letter.</p></li>
+            <li><p class="beat__t">0.0 mm · At rest</p><p>30 grams of spring hold the key up. A finger lands; nothing has been sent yet.</p></li>
+            <li><p class="beat__t">2.0 mm · Actuation, 8 ms</p><p>At 45 gF the leaf closes and the letter is sent. Halfway down, and the computer already knows.</p></li>
+            <li><p class="beat__t">4.0 mm · Bottom out, 18 ms</p><p>The stem meets the housing. The plate gives 0.3 mm on its gaskets, the brass holds still, and the case answers with one low knock.</p></li>
+            <li><p class="beat__t">Return · 46 ms</p><p>The spring brings it home in 28 ms with no rattle on the way up. Ready for the next letter.</p></li>
           </ol>
           <p class="ks__count" data-beat-count aria-hidden="true"></p>
         </div>
@@ -117,14 +116,20 @@
 
     <!-- 4 · FIG. 3, the case -->
     <section class="case" data-theme="ink" data-sheet-no="04">
-      <div class="wrap">
-        <div class="case__head">
-          <div class="stack" style="--stack: 1.4rem"><p class="label">03 — The case</p><h2 class="h2" data-reveal="lines">A case cut in two, set at 6.5°.</h2></div>
+      <div class="wrap case__grid">
+        <div class="case__copy">
+          <div class="stack" style="--stack: 1.4rem"><p class="label">03 — The case</p><h2 class="h2">The case: two pieces of aluminium at 6.5°.</h2></div>
           <p class="lede">Two pieces of 6063 aluminium, milled and bead-blasted, with a 0.4 mm reveal where they meet. The angle is built into the case, so there are no flip-out feet to rattle.</p>
+          <ul class="case__notes" role="list">
+          <li><b data-count>18.5</b><span>mm at the front edge, so wrists stay low without a rest.</span></li>
+          <li><b data-count>6.5</b><span>degrees of typing angle, milled into the case.</span></li>
+          <li><b data-count>640</b><span>grams of brass under the PCB, PVD-coated.</span></li>
+          <li><b data-count>0</b><span>screws through the plate. It floats on gaskets.</span></li>
+        </ul>
         </div>
         <figure class="case__fig" data-cursor="FIG. 3">
           <img src="assets/img/profile-stack-2400.webp" srcset="assets/img/profile-stack-1200.webp 1200w, assets/img/profile-stack-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 90vw" width="2400" height="1500" alt="Low front-left view of the keyboard showing the two-piece case, the reveal line and the built-in foot" loading="lazy" data-source="stand-in" data-subject="case">
-          <svg class="dims" viewBox="0 0 900 562" preserveAspectRatio="none" aria-hidden="true" data-draw-on>
+          <svg class="dims" viewBox="0 0 900 562" preserveAspectRatio="none" aria-hidden="true">
             <path data-draw pathLength="1" d="M44,221 V296"/><path class="ext" data-draw pathLength="1" d="M38,221 H76 M38,296 H70"/>
             <g class="lbl"><rect class="pill" x="-2" y="244" width="40" height="22" rx="11"/><text x="18" y="259" text-anchor="middle">18.5</text></g>
             <circle cx="104" cy="268" r="3.5"/><path data-draw pathLength="1" d="M104,268 L176,430 H236"/>
@@ -136,22 +141,16 @@
             <path class="ext" data-draw pathLength="1" d="M70,300 L662,540"/>
           </svg>
         </figure>
-        <ul class="case__notes" role="list">
-          <li><b data-count>18.5</b><span>mm at the front edge, so wrists stay low without a rest.</span></li>
-          <li><b data-count>6.5</b><span>degrees of typing angle, milled into the case.</span></li>
-          <li><b data-count>640</b><span>grams of brass under the PCB, PVD-coated.</span></li>
-          <li><b data-count>0</b><span>screws through the plate. It floats on gaskets.</span></li>
-        </ul>
       </div>
     </section>
 
     <!-- 5 · The stack -->
-    <section class="scene stack" id="stack" data-scene="stack" style="--length: 4" data-length-mobile="3" data-theme="paper" data-sheet-no="05">
+    <section class="scene stack" id="stack" data-scene="stack" style="--length: 4" data-scene-mobile="off" data-theme="paper" data-sheet-no="05">
       <div class="scene__stage">
         <div class="stack__draw" data-cursor="FIG. 4" data-later><div data-svg="assets/drawings/exploded.svg"><img src="assets/drawings/exploded.svg" width="1080" height="1290" alt="Exploded drawing of the Clave 87 in nine layers, from keycaps down to the brass weight"></div></div>
         <div class="stack__copy">
           <p class="label st-head">04 — Assembly</p>
-          <h2 class="h2 st-head">Nine layers. No screw touches the plate.</h2>
+          <h2 class="h2 st-head">Nine layers, and no screw through the plate.</h2>
           <p class="lede st-head">The plate is held only by twelve Poron gaskets, so each keystroke lands on something soft. Everything else is there to take noise out.</p>
           <table class="bom">
             <thead><tr><th scope="col">No.</th><th scope="col">Part</th><th scope="col">Material</th></tr></thead>
@@ -174,12 +173,12 @@
     <!-- 6 · Details -->
     <section class="details" data-theme="yellow" data-sheet-no="06">
       <div class="wrap">
-        <div class="details__head"><div class="stack" style="--stack: 1.4rem"><p class="label">05 — On the bench</p><h2 class="h2" data-reveal="lines">Every side of it, up close.</h2></div><p class="lede">One finish, carbon black, all the way down to the legends. The only colour on the board is the brass weight underneath, and the one cat on F12.</p></div>
+        <div class="details__head"><div class="stack" style="--stack: 1.4rem"><p class="label">05 — On the bench</p><h2 class="h2">The Clave 87 up close, from every side.</h2></div><p class="lede">One finish, carbon black, all the way down to the legends. The only colour on the board is the brass weight underneath, and the one cat on F12.</p></div>
         <div class="plates">
-          <figure class="plate plate--a" data-reveal="clip" data-cursor="FIG. 5a"><img src="assets/img/nav-close-1200.webp" srcset="assets/img/nav-close-640.webp 640w, assets/img/nav-close-1200.webp 1200w, assets/img/nav-close-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 58vw" width="1200" height="750" alt="Flat close view of the F11, F12 and navigation keys, with a sculpted cat artisan keycap" loading="lazy" data-source="stand-in" data-subject="artisan key"></figure>
-          <figure class="plate plate--b" data-reveal="clip" data-cursor="FIG. 5b"><img src="assets/img/underside-b-1200.webp" srcset="assets/img/underside-b-640.webp 640w, assets/img/underside-b-1200.webp 1200w" sizes="(max-width: 767px) 100vw, 40vw" width="1200" height="750" alt="The underside of the case, with its wedge and rubber feet" loading="lazy" data-source="stand-in" data-subject="underside"></figure>
-          <figure class="plate plate--c" data-reveal="clip" data-cursor="FIG. 5c"><img src="assets/img/arrows-flat-1200.webp" srcset="assets/img/arrows-flat-640.webp 640w, assets/img/arrows-flat-1200.webp 1200w" sizes="(max-width: 767px) 100vw, 40vw" width="1200" height="750" alt="The arrow cluster and right modifiers from above" loading="lazy" data-source="stand-in" data-subject="arrow keys"></figure>
-          <figure class="plate plate--d" data-reveal="clip" data-cursor="FIG. 5d"><img src="assets/img/angle-right-2400.webp" srcset="assets/img/angle-right-1200.webp 1200w, assets/img/angle-right-2400.webp 2400w" sizes="100vw" width="2400" height="1500" alt="The right half of the board at an angle, from the letters to the arrow keys" loading="lazy" data-source="stand-in" data-subject="product, angle"></figure>
+          <figure class="plate plate--a" data-cursor="FIG. 5a"><img src="assets/img/nav-close-1200.webp" srcset="assets/img/nav-close-640.webp 640w, assets/img/nav-close-1200.webp 1200w, assets/img/nav-close-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 62vw" width="1200" height="750" alt="Flat close view of the F11, F12 and navigation keys, with a sculpted cat artisan keycap" loading="lazy" data-source="stand-in" data-subject="artisan key"></figure>
+          <figure class="plate plate--b" data-cursor="FIG. 5b"><img src="assets/img/underside-b-1200.webp" srcset="assets/img/underside-b-1200.webp 1200w, assets/img/underside-b-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 45vw" width="1200" height="750" alt="The underside of the case, with its wedge and rubber feet" loading="lazy" data-source="stand-in" data-subject="underside"></figure>
+          <figure class="plate plate--c" data-cursor="FIG. 5c"><img src="assets/img/arrows-flat-1200.webp" srcset="assets/img/arrows-flat-1200.webp 1200w, assets/img/arrows-flat-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 45vw" width="1200" height="750" alt="The arrow cluster and right modifiers from above" loading="lazy" data-source="stand-in" data-subject="arrow keys"></figure>
+          <figure class="plate plate--d" data-cursor="FIG. 5d"><img src="assets/img/angle-right-2400.webp" srcset="assets/img/angle-right-1200.webp 1200w, assets/img/angle-right-2400.webp 2400w" sizes="100vw" width="2400" height="1500" alt="The right half of the board at an angle, from the letters to the arrow keys" loading="lazy" data-source="stand-in" data-subject="product, angle"></figure>
         </div>
       </div>
     </section>
@@ -189,8 +188,9 @@
       <div class="wrap lab__grid">
         <div class="lab__intro">
           <p class="label">06 — Sound lab</p>
-          <h2 class="h2" data-reveal="lines">Tune it. Then press any key.</h2>
+          <h2 class="h2">Sound lab: tune the keyboard’s plate, switch and foam.</h2>
           <p class="lede">Swap the plate, the switch and the foam the way you would on the real board. The numbers are the ones we measured; the sound is synthesized from them in your browser.</p>
+          <figure class="frame lab__pic" data-cursor="FIG. 6"><img src="assets/img/mods-1200.webp" srcset="assets/img/mods-1200.webp 1200w, assets/img/mods-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 40vw" width="1200" height="750" alt="Tab, Caps Lock, Shift and Control keys from above" loading="lazy" data-source="stand-in" data-subject="modifier keys"></figure>
           <p class="lab__hint">Use your own keyboard while this section is on screen, or tap the keys below. <kbd>Space</kbd> plays the stabilised bar.</p>
         </div>
         <div class="lab__console" data-playable="lab">
@@ -240,15 +240,15 @@
           <li><i>07</i><span>Firmware</span><b>QMK + VIA</b></li>
           <li><i>08</i><span>Switch rating</span><b>60 M presses</b></li>
         </ul>
+        <figure class="frame log__pic" data-cursor="FIG. 7"><img src="assets/img/corner-low-1200.webp" srcset="assets/img/corner-low-1200.webp 1200w, assets/img/corner-low-2400.webp 2400w" sizes="100vw" width="1200" height="750" alt="Low view along the front edge of the keyboard, showing the stepped keycap rows" loading="lazy" data-source="stand-in" data-subject="profile"></figure>
       </div>
     </section>
 
     <!-- 9 · Order slip -->
     <section class="slip" data-theme="yellow" data-sheet-no="09">
       <div class="wrap">
-        <div class="details__head"><div class="stack" style="--stack: 1.4rem"><p class="label">08 — Order slip</p><h2 class="h2" data-reveal="lines">One finish. Two ways to have it.</h2></div></div>
+        <div class="details__head"><div class="stack" style="--stack: 1.4rem"><p class="label">08 — Order slip</p><h2 class="h2">Clave 87 pricing, kit or built.</h2></div></div>
         <div class="slip__grid">
-          <figure class="frame slip__pic" data-reveal="clip" data-cursor="FIG. 6"><img src="assets/img/three-quarter-1200.webp" srcset="assets/img/three-quarter-1200.webp 1200w, assets/img/three-quarter-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 50vw" width="1200" height="750" alt="The keyboard from the front right, showing the full key layout" loading="lazy" data-source="stand-in" data-subject="product, three-quarter"></figure>
           <div class="slip__card">
             <div class="slip__top"><p class="label">Batch 03 · Carbon black</p></div>
             <div class="slip__rows">
@@ -258,6 +258,7 @@
             <div class="slip__foot"><span>Ships<b>March 2027</b></span><span>Deposit<b>$50, refundable</b></span><span>Warranty<b>2 years</b></span></div>
             <div class="slip__cta"><a class="btn btn--accent" href="order/" data-sfx="tap">Configure yours</a><a class="btn btn--ghost" href="drawings/">See the drawings</a></div>
           </div>
+          <figure class="frame slip__pic" data-cursor="FIG. 8"><img src="assets/img/three-quarter-1200.webp" srcset="assets/img/three-quarter-1200.webp 1200w, assets/img/three-quarter-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 60vw" width="1200" height="750" alt="The keyboard from the front right, showing the full key layout" loading="lazy" data-source="stand-in" data-subject="product, three-quarter"></figure>
         </div>
       </div>
     </section>
@@ -265,14 +266,14 @@
     <!-- 10 · Notes -->
     <section class="notes" data-theme="paper" data-sheet-no="10">
       <div class="wrap notes__grid">
-        <div class="stack" style="--stack: 1.4rem"><p class="label">09 — General notes</p><h2 class="h2" data-reveal="lines">Read these before you order.</h2></div>
+        <div class="stack" style="--stack: 1.4rem"><p class="label">09 — General notes</p><h2 class="h2">Notes before you order a Clave 87.</h2></div>
         <ol role="list">
-          <li><span class="note__n">N.1</span><h3>Does it work with a Mac?</h3><p>Yes. Hold Fn and M to swap Alt and Cmd. Mac legends for the bottom row come in the box.</p></li>
-          <li><span class="note__n">N.2</span><h3>Can I change the switches?</h3><p>Every socket is hot-swap and takes any 3- or 5-pin MX switch. No soldering.</p></li>
-          <li><span class="note__n">N.3</span><h3>Why no Windows key?</h3><p>Winkeyless leaves two blanks in the bottom row. It is the cleanest layout we tested, and the key is one layer away.</p></li>
-          <li><span class="note__n">N.4</span><h3>Is it wireless?</h3><p>No. A braided USB-C cable, 1000 Hz polling and no battery to wear out.</p></li>
-          <li><span class="note__n">N.5</span><h3>What if it arrives wrong?</h3><p>Send us a 10-second clip of the sound. If it is not the board in the Sound Lab, we fix it or refund it.</p></li>
-          <li><span class="note__n">N.6</span><h3>When is the deposit taken?</h3><p>When you reserve. The rest is charged when your board ships, in March 2027.</p></li>
+          <li><span class="note__n">N.1</span><h3>Does the Clave 87 work with a Mac?</h3><p>Yes. Hold Fn and M to swap Alt and Cmd. Mac legends for the bottom row come in the box.</p></li>
+          <li><span class="note__n">N.2</span><h3>Can I swap the keyboard’s switches?</h3><p>Every socket is hot-swap and takes any 3- or 5-pin MX switch. No soldering.</p></li>
+          <li><span class="note__n">N.3</span><h3>Why does the keyboard skip the Windows key?</h3><p>Winkeyless leaves two blanks in the bottom row. It is the cleanest layout we tested, and the key is one layer away.</p></li>
+          <li><span class="note__n">N.4</span><h3>Is the Clave 87 wireless?</h3><p>No. A braided USB-C cable, 1000 Hz polling and no battery to wear out.</p></li>
+          <li><span class="note__n">N.5</span><h3>What if my keyboard arrives sounding wrong?</h3><p>Send us a 10-second clip of the sound. If it is not the board in the Sound Lab, we fix it or refund it.</p></li>
+          <li><span class="note__n">N.6</span><h3>When is the order deposit taken?</h3><p>When you reserve. The rest is charged when your board ships, in March 2027.</p></li>
         </ol>
       </div>
     </section>
@@ -281,7 +282,7 @@
     <section class="close" data-theme="yellow" data-sheet-no="11" data-cursor="FIG. 7">
       <picture class="close__pic"><img src="assets/img/top-diagonal-2400.webp" srcset="assets/img/top-diagonal-1200.webp 1200w, assets/img/top-diagonal-2400.webp 2400w" sizes="100vw" width="2400" height="1500" alt="The full keyboard from above, set diagonally on the yellow sweep" loading="lazy" data-source="stand-in" data-subject="product, whole"></picture>
       <div class="wrap close__in">
-        <p class="display" data-reveal="chars">4.0 mm</p>
+        <p class="display">4.0 mm</p>
         <div class="close__row"><p>Bottomed out. That is the whole keystroke. Batch 03 ships in March.</p><a class="btn btn--accent" href="order/" data-magnetic="0.2" data-sfx="success">Reserve a Clave 87</a></div>
       </div>
     </section>
