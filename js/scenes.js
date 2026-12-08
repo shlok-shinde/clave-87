@@ -60,9 +60,9 @@ export const scenes = {
       tl.from(l, { y: -parseFloat(l.dataset.assembled || 0), duration: 1.3, ease: 'io' }, .15 + (9 - i) * .02);
     }
     for (let i = 1; i <= 9; i++) {
-      const l = byId(i), t = 1.3 + (i - 1) * .12;
+      const l = byId(i), t = 1.2 + (i - 1) * .1;
       if (l) tl.to(l.querySelectorAll(':scope > :is(path.h, circle, text)'), { autoAlpha: 1, duration: .15, ease: 'out' }, t);
     }
-    tl.to({}, { duration: 9 * .12, ease: 'none', onUpdate() { const n = Math.ceil(this.progress() * 9) - 1; rows.forEach((r, j) => r.classList.toggle('is-on', j === n)); } }, 1.3);
+    tl.to({}, { duration: 9 * .1, ease: 'none', onUpdate() { const n = Math.ceil(this.progress() * 9) - 1; rows.forEach((r, j) => r.classList.toggle('is-on', j === n)); } }, 1.3);
   },
 };
