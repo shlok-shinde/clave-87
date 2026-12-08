@@ -425,3 +425,24 @@ html:not(.is-motion) .stack__draw svg, .stack.is-scene-off .stack__draw svg { he
 .ks__copy { min-height: 0; gap: min(1.4rem, 2.2svh); }
 .ks .beats p { font-size: clamp(.95rem, min(1.35vw, 2.3svh), 1.35rem); }
 .readout b { font-size: clamp(1.3rem, min(2.6vw, 4.6svh), 2.8rem); }
+
+/* ---------- the Clave key (F13) ---------- */
+.ckey { min-height: 100svh; display: grid; align-content: center; padding-block: calc(var(--header-h) + 1.5rem) 2.5rem; }
+.ckey__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 2rem; align-items: start; }
+.ckey__copy { grid-column: 1 / span 5; display: grid; gap: 1.4rem; }
+.ckey__pic { grid-column: 6 / -1; aspect-ratio: 16 / 11; margin: 0; }
+.ckey__pic img { object-position: 60% 40%; }
+.ckey__app { display: grid; gap: 1.2rem; padding: 1.3rem; border-radius: var(--radius-l); box-shadow: inset 0 0 0 1.5px var(--line); }
+.ckey .seg button { box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); }
+.ckey .seg button:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.ckey .seg button[aria-pressed="true"] { background: var(--carbon); color: var(--yellow); box-shadow: none; }
+.ckey .ctl > span { color: var(--ink); }
+.ckey__row { display: flex; gap: 1.3rem; align-items: center; }
+.ckey__cap { flex: none; width: 5.6rem; height: 5.6rem; border-radius: 1.3rem; background: linear-gradient(#262422, #121110); color: var(--paper); box-shadow: inset 0 -6px 0 #050505, inset 0 0 0 1.5px #3a3733, 0 10px 24px -12px rgb(0 0 0 / .5); display: grid; place-items: start; padding: .85rem; font: 600 .85rem/1 var(--font-mono); transition: transform .08s, box-shadow .08s; }
+.ckey__cap:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 #050505, inset 0 0 0 1.5px var(--yellow); }
+.ckey__cap.is-on { box-shadow: inset 0 -6px 0 #050505, inset 0 0 0 2px var(--yellow), 0 10px 24px -12px rgb(0 0 0 / .5); }
+.ckey__out { display: grid; gap: .35rem; min-width: 0; }
+.ckey__k { font: 500 .7rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ckey__code { font: 700 clamp(1rem, 1.5vw, 1.4rem)/1.1 var(--font-mono); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ckey__status { font-size: 1rem; }
+@media (max-width: 767.98px) { .ckey { min-height: 100svh; padding-block: 4.5rem; } .ckey__grid { grid-template-columns: 1fr; } .ckey__copy, .ckey__pic { grid-column: 1; } }

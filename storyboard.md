@@ -33,6 +33,7 @@ body type; exploded view on a paper sheet instead of floating on dark.
 | 4 | The case (FIG. 3) | Two-piece case, 6.5°, brass weight | low profile photo | dimension lines over photo | patent figures → measured photograph | 1.5 | dims shrink | same |
 | 5 | The stack | 8 layers, gasket mounted | exploded drawing | scene, 3 screens, layers part | IKEA/assembly sheets → layers part on paper | 3 | 2 | exploded drawing |
 | 6 | Details | Every part photographed | 4 macros, varied | editorial plates | contact sheet → plates, mixed scale | 1.5 | stack | same |
+| 6b | The Clave key (F13) | One extra key above Backspace, hand-cast cap, programmable | angled macro of F13 | remap playable (keycode readout) | VIA keymap editor → one key, five maps | 1 | stacked | works |
 | 7 | Sound Lab (playable) | Tune it, hear it | key row + readouts | playable | oscilloscope panels → live readouts | 1.5 | stacked | works |
 | 8 | Test log (proof) | Measured, not claimed | numbers | Swiss table, counts | lab datasheets → one big figure | 1 | list | same |
 | 9 | Order slip (pricing) | $389 kit / $459 built | rear plate photo | title-block price card | drawing title block → rate card | 1 | stacked | same |

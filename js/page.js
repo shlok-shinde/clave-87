@@ -5,7 +5,7 @@ import { labDerive } from './playables.js';
 
 export async function inlineSvgs() {
   await Promise.all([...document.querySelectorAll('[data-svg]')].map(async (el) => {
-    try { const r = await fetch(el.dataset.svg); if (r.ok) el.innerHTML = await r.text(); } catch (e) { /* the <img> fallback stays */ }
+    try { const r = await fetch(el.dataset.svg, { cache: 'no-cache' }); if (r.ok) el.innerHTML = await r.text(); } catch (e) { /* the <img> fallback stays */ }
   }));
 }
 

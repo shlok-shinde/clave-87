@@ -38,13 +38,13 @@ const PLATE_P = { pc: ['Polycarbonate', 0], fr4: ['FR4', 0], alu: ['Aluminium', 
 const SW_P = { linear: ['Clave linear 45', 0], tactile: ['Tactile 62', 0], silent: ['Silent 40', 10] };
 const WEIGHT_P = { brass: ['Brass, PVD', 0], copper: ['Copper, raw', 60] };
 playables.order = () => ({
-  state: { build: 'built', plate: 'pc', sw: 'linear', weight: 'brass', cable: false, legends: 'win' },
+  state: { build: 'built', plate: 'pc', sw: 'linear', weight: 'brass', cable: false, legends: 'win', cap: 'cat' },
   derive: (s) => {
     const kit = s.build === 'kit';
     const total = BUILD[s.build][1] + PLATE_P[s.plate][1] + (kit ? 0 : SW_P[s.sw][1]) + WEIGHT_P[s.weight][1] + (s.cable ? 35 : 0);
     const on = (b) => (b ? 'true' : 'false');
-    const lines = [BUILD[s.build][0], `${PLATE_P[s.plate][0]} plate`, kit ? 'No switches, no caps' : SW_P[s.sw][0], `${WEIGHT_P[s.weight][0]} weight`, s.cable ? 'Coiled cable' : 'Straight cable', s.legends === 'mac' ? 'Mac legends' : 'Winkeyless legends'];
-    return { total, balance: total - 50, buildName: lines[0], plateName: lines[1], swName: lines[2], weightName: lines[3], cableName: lines[4], legendName: lines[5],
+    const lines = [BUILD[s.build][0], `${PLATE_P[s.plate][0]} plate`, kit ? 'No switches, no caps' : SW_P[s.sw][0], `${WEIGHT_P[s.weight][0]} weight`, s.cable ? 'Coiled cable' : 'Straight cable', s.legends === 'mac' ? 'Mac legends' : 'Winkeyless legends', s.cap === 'cat' ? 'Hand-cast cat on F13' : 'Plain F13 cap'];
+    return { total, balance: total - 50, buildName: lines[0], plateName: lines[1], swName: lines[2], weightName: lines[3], cableName: lines[4], legendName: lines[5], capName: lines[6], kCat: s.cap === 'cat' ? 'true' : 'false', kPlain: s.cap === 'plain' ? 'true' : 'false',
       pic: kit ? '../assets/img/underside-a-1200.webp' : '../assets/img/three-quarter-1200.webp',
       alt: kit ? 'The empty case from below, as the kit arrives' : 'The built keyboard from the front right',
       mail: `mailto:reservations@clave.example?subject=${encodeURIComponent('Clave 87 reservation')}&body=${encodeURIComponent(lines.join('\n') + `\nTotal $${total}, deposit $50`)}`,
@@ -58,7 +58,31 @@ playables.order = () => ({
     'p-pc': () => ({ plate: 'pc' }), 'p-fr4': () => ({ plate: 'fr4' }), 'p-alu': () => ({ plate: 'alu' }), 'p-brass': () => ({ plate: 'brass' }),
     's-lin': () => ({ sw: 'linear' }), 's-tac': () => ({ sw: 'tactile' }), 's-sil': () => ({ sw: 'silent' }),
     'w-brass': () => ({ weight: 'brass' }), 'w-copper': () => ({ weight: 'copper' }),
-    'c-on': () => ({ cable: true }), 'c-off': () => ({ cable: false }), 'l-win': () => ({ legends: 'win' }), 'l-mac': () => ({ legends: 'mac' }),
+    'c-on': () => ({ cable: true }), 'c-off': () => ({ cable: false }), 'l-win': () => ({ legends: 'win' }), 'l-mac': () => ({ legends: 'mac' }), 'k-cat': () => ({ cap: 'cat' }), 'k-plain': () => ({ cap: 'plain' }),
   },
   say: (s, v, fmt) => `${v.buildName}, ${v.plateName}. Total ${fmt('total', v.total)}.`,
 });
+
+// The Clave key: F13, remapped the way VIA would. Each mapping names the keycode it sends.
+const KEYMAP = {
+  mute: ['KC_MUTE', (on) => (on ? 'Sound muted' : 'Sound back on')],
+  mic: ['LCTL(LSFT(KC_M))', (on) => (on ? 'Mic muted in your call' : 'Mic live again')],
+  lock: ['LGUI(KC_L)', () => 'Screen locked'],
+  shot: ['LGUI(LSFT(KC_S))', () => 'Screenshot taken'],
+  f13: ['KC_F13', () => 'F13 sent to your app'],
+};
+playables.clavekey = () => ({
+  state: { map: 'mute', on: false, n: 0 },
+  derive: (s) => {
+    const [code, say] = KEYMAP[s.map]; const t = (b) => (b ? 'true' : 'false');
+    return { code, status: s.n ? say(s.on) : 'Press the key to try it',
+      mMute: t(s.map === 'mute'), mMic: t(s.map === 'mic'), mLock: t(s.map === 'lock'), mShot: t(s.map === 'shot'), mF13: t(s.map === 'f13') };
+  },
+  actions: {
+    'map-mute': () => ({ map: 'mute', on: false, n: 0 }), 'map-mic': () => ({ map: 'mic', on: false, n: 0 }),
+    'map-lock': () => ({ map: 'lock', on: false, n: 0 }), 'map-shot': () => ({ map: 'shot', on: false, n: 0 }), 'map-f13': () => ({ map: 'f13', on: false, n: 0 }),
+    press: (s) => ({ on: !s.on, n: s.n + 1 }),
+  },
+  say: (s, v) => `F13 sends ${v.code}. ${v.status}.`,
+});
+// order: the F13 cap

@@ -30,7 +30,7 @@ const leader = (x1, y1, x2, y2, text, anchor = '') => `<circle class="solid" cx=
 
 // ---------- the 87-key WKL layout (units, rows) ----------
 const R = [
-  [['Esc', 1], [null, 1], ['F1', 1], ['F2', 1], ['F3', 1], ['F4', 1], [null, .5], ['F5', 1], ['F6', 1], ['F7', 1], ['F8', 1], [null, .5], ['F9', 1], ['F10', 1], ['F11', 1], ['F12', 1], [null, .25], ['PrtSc', 1], ['ScrLk', 1], ['Pause', 1]],
+  [['Esc', 1], [null, .25], ['F1', 1], ['F2', 1], ['F3', 1], ['F4', 1], [null, .25], ['F5', 1], ['F6', 1], ['F7', 1], ['F8', 1], [null, .25], ['F9', 1], ['F10', 1], ['F11', 1], ['F12', 1], [null, .25], ['F13', 1], [null, .25], ['PrtSc', 1], ['ScrLk', 1], ['Pause', 1]],
   [['`', 1], ...'1234567890-='.split('').map((k) => [k, 1]), ['Bksp', 2], [null, .25], ['Ins', 1], ['Home', 1], ['PgUp', 1]],
   [['Tab', 1.5], ...'QWERTYUIOP[]'.split('').map((k) => [k, 1]), ['\\', 1.5], [null, .25], ['Del', 1], ['End', 1], ['PgDn', 1]],
   [['Caps', 1.75], ...'ASDFGHJKL;\''.split('').map((k) => [k, 1]), ['Enter', 2.25]],
@@ -92,8 +92,8 @@ const quad = (p, x, y, w, d, z, c = 's t') => `<polygon class="${c}" points="${p
   const p0 = iso(200, 130, s);
   const ox = 10.5, oy = 10; // key field offset from case edge, mm
   const layers = [
-    { id: 1, name: 'KEYCAPS · PBT, DYE-SUB · 87', z: 0, draw: (p) => KEYS.map((k) => slab(p, ox + k.x * U + .6, oy + k.y * U + .6, k.w * U - 1.2, U - 1.2, 0, 7)).join('') },
-    { id: 2, name: 'SWITCHES · LINEAR 45 gF · 87', z: 0, draw: (p) => KEYS.map((k) => quad(p, ox + (k.x + k.w / 2) * U - 7, oy + (k.y + .5) * U - 7, 14, 14, 0)).join('') },
+    { id: 1, name: 'KEYCAPS · PBT, DYE-SUB · 85', z: 0, draw: (p) => KEYS.map((k) => slab(p, ox + k.x * U + .6, oy + k.y * U + .6, k.w * U - 1.2, U - 1.2, 0, 7)).join('') },
+    { id: 2, name: 'SWITCHES · LINEAR 45 gF · 85', z: 0, draw: (p) => KEYS.map((k) => quad(p, ox + (k.x + k.w / 2) * U - 7, oy + (k.y + .5) * U - 7, 14, 14, 0)).join('') },
     { id: 3, name: 'TOP CASE · 6063 ALUMINIUM', z: 0, draw: (p) => slab(p, 0, 0, W, D, 0, 8) + quad(p, 7, 7, W - 14, D - 14, 8, 's') },
     { id: 4, name: 'GASKETS · PORON · 12', z: 0, draw: (p) => [20, 100, 180, 260, 320].flatMap((x) => [slab(p, x, 4, 22, 6, 0, 3), slab(p, x, D - 10, 22, 6, 0, 3)]).join('') },
     { id: 5, name: 'PLATE · POLYCARBONATE 1.5', z: 0, draw: (p) => slab(p, 6, 6, W - 12, D - 12, 0, 1.5) + KEYS.map((k) => quad(p, ox + (k.x + k.w / 2) * U - 7, oy + (k.y + .5) * U - 7, 14, 14, 1.5)).join('') },
@@ -125,12 +125,13 @@ const quad = (p, x, y, w, d, z, c = 's t') => `<polygon class="${c}" points="${p
   b += `<rect class="s t" x="${x0 + 7 * s}" y="${y0 + 7 * s}" width="${(W - 14) * s}" height="${(D - 14) * s}" rx="${2 * s}"/>`;
   KEYS.forEach((k) => {
     const x = x0 + (10.5 + k.x * U + .6) * s, y = y0 + (10 + k.y * U + .6) * s, w = (k.w * U - 1.2) * s, h = (U - 1.2) * s;
-    b += `<rect class="s t kc" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="5" data-key="${esc(k.k)}"/><rect class="s t" x="${f(x + 9)}" y="${f(y + 7)}" width="${f(w - 18)}" height="${f(h - 18)}" rx="4" opacity=".5"/>`;
+    b += `<rect class="s t kc${k.k === 'F13' ? ' acc' : ''}"${k.k === 'F13' ? ' style="fill:currentColor;fill-opacity:.55;stroke:#111"' : ''} x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="5" data-key="${esc(k.k)}"/><rect class="s t" x="${f(x + 9)}" y="${f(y + 7)}" width="${f(w - 18)}" height="${f(h - 18)}" rx="4" opacity=".5"/>`;
     if (k.k) b += T(x + 13, y + 22, esc(k.k), '');
   });
   b += L(x0 + W * s / 2, y0 - 30, x0 + W * s / 2, y0 + D * s + 30, 's c') + L(x0 - 30, y0 + D * s / 2, x0 + W * s + 30, y0 + D * s / 2, 's c');
   b += dim(x0, y0, x0 + W * s, y0, '360.0', 40) + dim(x0 + W * s, y0, x0 + W * s, y0 + D * s, '140.0', 40);
   b += T(x0 + 10, y0 + D * s + 46, 'A', 'xl') + L(x0 + 30, y0 + D * s + 40, x0 + 30, y0 + D * s + 20, 's k') + T(x0 + W * s / 2 + 8, y0 - 54, 'PLAN', 'lg');
+  { const k = KEYS.find((q) => q.k === 'F13'); const cxk = x0 + (10.5 + (k.x + .5) * U) * s, cyk = y0 + (10 + .5 * U) * s; b += leader(cxk, cyk - 12, cxk + 40, y0 - 70, 'F13 · THE CLAVE KEY, PROGRAMMABLE'); }
   // side elevation (from the right), wedge 18.5 front → 34.5 rear
   const ex = x0 + 200, ey = y0 + D * s + 230, fh = 18.5 * s, rh = 34.5 * s, ew = D * s;
   b += `<polygon class="s k face" points="${pts([[ex, ey], [ex + ew, ey], [ex + ew, ey - fh], [ex, ey - rh]])}"/>`;
@@ -139,8 +140,8 @@ const quad = (p, x, y, w, d, z, c = 's t') => `<polygon class="${c}" points="${p
   b += L(ex - 60, ey, ex + ew + 60, ey, 's c') + dim(ex + ew, ey, ex + ew, ey - fh, '18.5', 30) + dim(ex, ey, ex, ey - rh, '34.5', 30, -1);
   b += `<path class="s t" d="M${ex + ew - 90},${ey} A90,90 0 0 0 ${f(ex + ew - 90 * Math.cos(.113))},${f(ey - 90 * Math.sin(.113))}"/>` + T(ex + ew - 150, ey - 8, '6.5°');
   b += T(ex, ey + 46, 'ELEVATION, FROM RIGHT', 'lg');
-  b += T(x0, 1010, 'FIG. 1 — GENERAL ARRANGEMENT · 87 KEYS, WKL · SCALE 1:2 AT A2', 'lg') + T(x0, 1034, 'MASS 1.92 kg ASSEMBLED · ALL DIMENSIONS IN MM');
-  writeFileSync(new URL('ga.svg', OUT), svg(1260, 1060, b, 'General arrangement drawing of the Clave 87: plan view of the 87-key layout, 360 by 140 mm, and side elevation with 18.5 mm front height and 6.5 degree typing angle'));
+  b += T(x0, 1010, 'FIG. 1 — GENERAL ARRANGEMENT · 85 KEYS, F13 WKL · SCALE 1:2 AT A2', 'lg') + T(x0, 1034, 'MASS 1.92 kg ASSEMBLED · ALL DIMENSIONS IN MM');
+  writeFileSync(new URL('ga.svg', OUT), svg(1260, 1060, b, 'General arrangement drawing of the Clave 87: plan view of the 85-key F13 layout, 360 by 140 mm, and side elevation with 18.5 mm front height and 6.5 degree typing angle'));
 }
 
 // ---------- 4. case section A–A ----------

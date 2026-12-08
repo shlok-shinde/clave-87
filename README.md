@@ -4,7 +4,7 @@ A fictional tenkeyless mechanical keyboard, built as a portfolio piece. The page
 scroll is key travel (0.0 mm at the top, 4.0 mm at the close).
 
 ## Routes
-- `/` — the story: hero, the keystroke scene (switch section + force curve + ms timecode), FIG. 3
+- `/` — the story: hero, the keystroke scene (plus "The Clave key": F13 remap playable) (switch section + force curve + ms timecode), FIG. 3
   dimension lines over the photograph, the exploded stack, details, the Sound Lab (playable, synthesized
   in the browser), test log, order slip, notes, close.
 - `/drawings/` — drawing set (GA, switch section, exploded, case section, concept sketch) with an ink/pencil toggle.
