@@ -416,3 +416,16 @@ html:not(.is-motion) .stack__draw svg, .stack.is-scene-off .stack__draw svg { he
   .hero__board { width: calc(100vw - 2 * var(--gutter)); left: 50%; }
 }
 .slip__row p { color: var(--carbon); }
+/* held stages fit the screen at any width/height: furniture sized by both axes, the row never grows */
+.is-motion .ks:not(.is-scene-off) .scene__stage, .is-motion .stack:not(.is-scene-off) .scene__stage { grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+.stack__copy { min-height: 0; gap: min(1.6rem, 2.4svh); }
+.stack__copy .h2 { font-size: clamp(1.8rem, min(4.2vw, 6.4svh), 5.4rem); }
+.stack__copy .lede { font-size: clamp(.95rem, min(1.3vw, 2.1svh), 1.4rem); max-width: 34ch; }
+.stack__copy .bom { font-size: clamp(.62rem, min(.72rem, 1.45svh), .9rem); }
+.stack__copy .bom td { padding-block: clamp(.18rem, .8svh, .6rem); }
+.stack__copy .bom td:first-child span { width: clamp(1.2rem, 3.2svh, 1.8rem); height: clamp(1.2rem, 3.2svh, 1.8rem); }
+.is-motion .stack:not(.is-scene-off) .stack__draw { height: 100%; }
+.stack__draw svg { max-height: 100%; }
+.ks__copy { min-height: 0; gap: min(1.4rem, 2.2svh); }
+.ks .beats p { font-size: clamp(.95rem, min(1.35vw, 2.3svh), 1.35rem); }
+.readout b { font-size: clamp(1.3rem, min(2.6vw, 4.6svh), 2.8rem); }
