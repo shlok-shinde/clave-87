@@ -1,5 +1,7 @@
 # Clave 87 — concept product site
 
+Live: https://shlok-shinde.github.io/clave-87/
+
 A fictional tenkeyless mechanical keyboard, built as a portfolio piece. The page is one keystroke:
 scroll is key travel (0.0 mm at the top, 4.0 mm at the close).
 
