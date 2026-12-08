@@ -135,10 +135,6 @@ html:not(.is-motion) .ks .scene__stage { padding-block: 6rem; }
 .dims circle { fill: currentColor; }
 .dims text { font: 600 11px var(--font-mono); letter-spacing: .04em; fill: currentColor; }
 .dims .pill { fill: var(--paper); stroke: none; }
-.is-motion .dims [data-draw] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease-in-out); }
-.is-motion .dims.is-drawn [data-draw] { stroke-dashoffset: 0; }
-.is-motion .dims g.lbl { opacity: 0; transition: opacity .6s var(--ease-out) 1s; }
-.is-motion .dims.is-drawn g.lbl { opacity: 1; }
 .case__notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: 2rem; list-style: none; padding: 0; }
 .case__notes li { display: grid; gap: .5rem; padding-top: 1rem; border-top: 1.5px solid var(--line); }
 .case__notes b { font: 700 clamp(1.6rem, 2.4vw, 2.6rem)/1 var(--font-mono); letter-spacing: -.04em; }
@@ -324,9 +320,9 @@ html:not(.is-motion) .stack__draw svg, .stack.is-scene-off .stack__draw svg { he
 .sheet__photo img { width: 100%; height: 100%; object-fit: cover; }
 .sketch svg, .is-pencil .sheet__art svg { filter: url(#pencil); color: #4b4a47; }
 .sketch svg .s { stroke-width: 1.1; }
-.is-motion .sheet__paper:not(.is-drawn) [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.is-motion .sheet__paper [pathLength] { transition: stroke-dashoffset 2.2s var(--ease-in-out); }
-.is-motion .sheet__paper.is-drawn [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.is-motion .sheet__paper:not(.is-drawn) .sheet__art path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-motion .sheet__paper .sheet__art path { transition: stroke-dashoffset 2.2s var(--ease-in-out); }
+.is-motion .sheet__paper.is-drawn .sheet__art path { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .is-motion .sheet__paper:not(.is-drawn) text { opacity: 0; } .is-motion .sheet__paper text { transition: opacity .8s 1.4s; }
 @media (max-width: 767.98px) { .sheet__paper { padding-bottom: 8.5rem; } .sheet__block { left: 1.2rem; right: 1.2rem; bottom: 1.2rem; width: calc(100% - 2.4rem); } .sheet__paper--sketch { grid-template-columns: 1fr; } }
 
