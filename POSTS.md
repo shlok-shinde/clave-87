@@ -33,3 +33,10 @@ Price: from $500
 Delivery: 7 days
 Includes: art direction, copy structure, responsive design, scroll animation (GSAP), static build deployed to GitHub Pages / Netlify, 2 revision rounds
 Cover: shots/01-hero.png
+
+## Service status (2026-12-10)
+- Dribbble: live, from $500, 1 week, 2 revisions (no links in the text)
+- Contra: live, $500 one-time, 1 week: https://contra.com/s/RgPWmUE7-product-landing-page-design-build
+- Behance: live, $500 starting, "within 1–2 weeks" (closest option), 1 concept, 2 revisions, all 4 projects as examples
+- Layers: no services feature
+- Fiverr: the existing landing-page gig is the service; its price was not changed
