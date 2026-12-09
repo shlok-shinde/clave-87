@@ -16,6 +16,8 @@ Built with HTML, CSS, GSAP ScrollTrigger and Lenis. No 3D: real photographs and 
 Live: https://shlok-shinde.github.io/clave-87/
 Concept project; Clave 87 is fictional. Photography: JL Cabrera on Unsplash.
 
+**Dribbble:** drop the "Live:" line. Dribbble rejects shots that link to your own site, email, socials or calendar (moderation, 2026-12-09). Put the live link only where it's allowed (Behance, Layers, Contra, Fiverr).
+
 ## Long description (Behance project, adds)
 - Concept: the page is one keystroke. The header reads key travel in millimetres as you scroll.
 - Art direction: a lab test sheet meets an engineering drawing. Title-block header, FIG. numbers, Anybody + Martian Mono, backdrop yellow, paper and carbon.
